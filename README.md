@@ -20,11 +20,13 @@ cd ./dae
 
 sudo mkdir -p /etc/dae
 
-sudo ./config.dae /etc/dae/ && sudo cp ./dae-linux-x86_64_v3_avx2 /usr/bin/dae && sudo cp dae.service /etc/systemd/system/ && sudo cp geo* /etc/dae/
+sudo cp ./config.dae /etc/dae/ && sudo cp ./dae-linux-x86_64_v3_avx2 /usr/bin/dae && sudo cp dae.service /etc/systemd/system/ && sudo cp ./geo* /etc/dae/
 
-sudo sed -i "s|vless://|your self url |g" /etc/dae/config.dae  ## maybe you can manually edit vim +160 /etc/dae/config.dae
+sudo chmod 600 /etc/dae/config.dae
 
-sudo systemctl enable --now dae && sudo systemctl status dae
+sudo vim +160 /etc/dae/config.dae  ## edit your node url manually
+
+sudo systemctl daemon-reload && sudo systemctl enable --now dae && sudo systemctl status dae --no-pager
 ```
 
 
@@ -32,7 +34,7 @@ sudo systemctl enable --now dae && sudo systemctl status dae
 ```bash
 git clone https://github.com/vispce/dae.git
 
-sudo chmod +x ./dae/install.sh && sudo ./dae/install.sh
+sudo chmod +x ./dae/install_server.sh && sudo ./dae/install_server.sh
 ```
 ---
 
