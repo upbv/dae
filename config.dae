@@ -157,7 +157,7 @@ global {
 
 # Nodes defined here will be merged as a part of the global node pool.
 node {
-	aliyun: 'vless://0cca9c90-bb64-4287-ae28-4473c966702e@187.53.90.13:10003?type=tcp&encryption=none&security=reality&pbk=-9s5om21KQflojH6MO5ncqDdL0FCypm28nsBYa8zwGk&fp=chrome&sni=www.amazon.com&sid=1a75ba8b&spx=%2F#osom3lg0'
+	aliyun: ''
     # Support socks5, http, https, ss, ssr, vmess, vless, trojan, tuic, juicity, hysteria2, etc.
     # Full support list: https://github.com/daeuniverse/dae/blob/main/docs/en/proxy-protocols.md
 }
