@@ -20,7 +20,10 @@ cd ./dae
 
 sudo mkdir -p /etc/dae
 
-sudo cp ./config.dae /etc/dae/ && sudo cp ./dae-linux-x86_64_v3_avx2 /usr/bin/dae && sudo cp dae.service /etc/systemd/system/ && sudo cp ./geo* /etc/dae/
+# Choose ONE binary for your CPU:
+#   dae-linux-x86_64_v3_avx2  - requires AVX2 (newer x86_64 CPUs)
+#   dae-linux-x86_64_v2_sse   - requires SSE4.2/POPCNT (older x86_64 CPUs, e.g. Intel Celeron J1900)
+sudo cp ./config.dae /etc/dae/ && sudo cp ./dae-linux-x86_64_v2_sse /usr/bin/dae && sudo cp dae.service /etc/systemd/system/ && sudo cp ./geo* /etc/dae/
 
 sudo chmod 600 /etc/dae/config.dae
 
@@ -36,6 +39,7 @@ git clone https://github.com/vispce/dae.git
 
 sudo chmod +x ./dae/install_server.sh && sudo ./dae/install_server.sh
 ```
+The script will ask you to choose the binary: `v3_avx2` for AVX2 CPUs or `v2_sse` for older CPUs.
 ---
 
 > [!NOTE]
