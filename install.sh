@@ -36,11 +36,10 @@ if [[ "$(uname -m)" == "x86_64" && -r /proc/cpuinfo ]] && ! grep -qw "${CPU_FLAG
 fi
 
 read -p "Input your proxy node name: " proxy_name
-read -p "Input your proxy rul: " proxy_url
+read -p "Input your proxy url: " proxy_url
 sudo mkdir -p /etc/dae
 sudo cp "${SCRIPT_DIR}/config.dae" /etc/dae/ && sudo cp "${BIN_SRC}" /usr/bin/dae && sudo cp "${SCRIPT_DIR}/dae.service" /etc/systemd/system/ && sudo cp "${SCRIPT_DIR}"/geo* /etc/dae/
-sudo sed -i "160 s/usa/${proxy_name}/" /etc/dae/config.dae
-sudo sed -i "160 s|vless://|${proxy_url}|" /etc/dae/config.dae
+sudo sed -i "160c\\\t${proxy_name}: '${proxy_url}'" /etc/dae/config.dae
 sudo chmod 600 /etc/dae/config.dae
 sudo systemctl daemon-reload
 sudo systemctl enable --now dae
